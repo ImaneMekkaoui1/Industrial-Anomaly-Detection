@@ -100,7 +100,7 @@ def validate_upload_metadata(filename: str | None, content_type: str | None) -> 
             raise UnsupportedImageTypeError(
                 f"Type de fichier non supporté ('{ctype}'). Formats acceptés : JPG, PNG, BMP, WEBP, TIFF."
             )
-    elif not ctype and ext and ext not in ALLOWED_EXTENSIONS:
+    if ext not in ALLOWED_EXTENSIONS:
         raise UnsupportedImageTypeError(
             f"Extension de fichier non supportée ('{ext}'). Formats acceptés : JPG, PNG, BMP, WEBP, TIFF."
         )
@@ -120,12 +120,20 @@ def decode_and_validate_image(image_bytes: bytes) -> Image.Image:
 
     try:
         with Image.open(io.BytesIO(image_bytes)) as img:
+            if img.format not in {"JPEG", "PNG", "BMP", "WEBP", "TIFF"}:
+                raise UnsupportedImageTypeError("Format réel non pris en charge.")
+            if img.width * img.height > 12_000_000 or max(img.size) > 8192:
+                raise ImageTooLargeError("Image trop grande (12 Mpx et 8192 px par côté maximum).")
+            if getattr(img, "is_animated", False):
+                raise ImageValidationError("Veuillez choisir une image fixe.")
             img.verify()
         with Image.open(io.BytesIO(image_bytes)) as img:
             rgb_img = img.convert("RGB")
             rgb_img.load()
             return rgb_img
-    except (UnidentifiedImageError, OSError, SyntaxError, ValueError) as exc:
+    except (ImageValidationError, ImageTooLargeError):
+        raise
+    except (Image.DecompressionBombError, UnidentifiedImageError, OSError, SyntaxError, ValueError) as exc:
         raise ImageValidationError(
             "Le fichier fourni n'est pas une image valide ou est corrompu."
         ) from exc
