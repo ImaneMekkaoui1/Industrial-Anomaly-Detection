@@ -31,10 +31,12 @@ VALID_CLASSES = {"etat_normal", "defaut_superficiel", "defaut_critique"}
 
 
 @pytest.fixture(scope="module")
-def client():
+def client(tmp_path_factory):
     """Client de test déclenchant le cycle de vie lifespan (chargement unique du modèle)."""
-    with TestClient(app) as test_client:
-        yield test_client
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("DATABASE_PATH", str(tmp_path_factory.mktemp("api") / "test.db"))
+        with TestClient(app) as test_client:
+            yield test_client
 
 
 def test_root_and_swagger_docs(client: TestClient) -> None:
@@ -77,7 +79,7 @@ def test_model_info_endpoint(client: TestClient) -> None:
     assert any("critique" in lim.lower() or "faux négatif" in lim.lower() for lim in data["limitations"])
 
 
-@pytest.mark.parametrize("sample_name", ["exemple_1.jpg", "exemple_2.jpg"])
+@pytest.mark.parametrize("sample_name", ["exemple_1.jpg", "exemple_2.jpg", "exemple_3.jpg"])
 def test_predict_real_samples(client: TestClient, sample_name: str) -> None:
     sample_path = PROJECT_ROOT / "samples" / sample_name
     assert sample_path.exists(), f"Échantillon manquant : {sample_path}"
@@ -90,7 +92,10 @@ def test_predict_real_samples(client: TestClient, sample_name: str) -> None:
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["predicted_class"] in VALID_CLASSES
+    assert payload["predicted_class"] == {
+        "exemple_1.jpg": "defaut_critique", "exemple_2.jpg": "etat_normal",
+        "exemple_3.jpg": "defaut_superficiel",
+    }[sample_name]
     assert 0.0 <= payload["confidence"] <= 1.0
     assert len(payload["top_3"]) == 3
     assert sum(item["probability"] for item in payload["top_3"]) == pytest.approx(1.0, abs=0.01)
