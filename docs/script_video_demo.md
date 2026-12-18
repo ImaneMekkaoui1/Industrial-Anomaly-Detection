@@ -37,7 +37,7 @@ Montrer les deux commandes, le chargement du modèle et l’URL de Vite. Ouvrir 
 
 ### 00:21 – 00:37 · Accueil
 
-Montrer l’indicateur « IA en ligne », déplacer le curseur et cliquer sur « Commencer une inspection ».
+Montrer l’indicateur « En ligne », déplacer le curseur et cliquer sur « Commencer une inspection ».
 
 > L’outil propose trois classes. Le regroupement des défauts en niveaux de gravité est une hypothèse pédagogique. Sur l’accueil, un exemple permet déjà de comparer la pièce à sa carte d’activation.
 
@@ -67,7 +67,7 @@ Retourner à « Inspection ». Déposer `image_corrompue.tmp.jpg`, cliquer sur �
 
 ### 02:16 – 02:35 · Limites et conclusion
 
-Ouvrir « Modèle » et montrer la comparaison et la matrice de confusion.
+Ouvrir « Modèle » et montrer la comparaison et les deux matrices de confusion.
 
 > ResNet-18 reconnaît 197 images sur 202, contre 143 pour le modèle initial. Cependant, deux cassures sur vingt et une pièces critiques sont classées normales. TileVision AI reste une aide à l’inspection. La validation humaine est indispensable.
 

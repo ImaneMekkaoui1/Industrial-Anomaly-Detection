@@ -1,70 +1,120 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Imane Mekkaoui, Yazid Essoktani, Ahmed Douyry">
 <title>TileVision AI — Classification intelligente des anomalies industrielles</title>
+<link rel="stylesheet" href="../frontend/src/styles/theme.css">
 <style>
-@page{size:A4;margin:0}
-*{box-sizing:border-box}
-body{margin:0;color:#253c59;font:11pt/1.48 Arial,sans-serif;counter-reset:sheet;background:#e5edf6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-section{width:210mm;height:296.8mm;position:relative;background:white;margin:auto;padding:17mm 17mm 19mm;break-after:page;counter-increment:sheet}
-section:last-of-type{break-after:auto}
-section:after{content:"TILEVISION AI      /      MASTER SDIA                                         RAPPORT SCIENTIFIQUE                            " counter(sheet,decimal-leading-zero);white-space:pre;position:absolute;bottom:9mm;left:17mm;right:17mm;padding-top:3mm;border-top:1px solid #cad6e9;color:#59708d;font:700 8pt Arial;letter-spacing:1px}
-h1,h2,h3{margin:0;line-height:1.13;color:#102747;letter-spacing:-.035em}
-h1{font-size:28pt;margin:10px 0 19px}
-h2{font-size:18pt;margin:24px 0 10px}
-h3{font-size:13pt;margin:16px 0 6px}
-header{font-size:9pt;letter-spacing:.14em;color:#205adb;font-weight:bold;text-transform:uppercase}
-p{margin:10px 0}
-.lead{font-size:13pt;color:#3d536e}
-figure{margin:20px 0}
-figcaption,small{font-size:9.2pt;line-height:1.4;color:#526986;display:block;margin:8px 0}
-img{width:100%;display:block}
-.screen{border:1px solid #dde6f3;border-radius:9px}
-aside{margin:18px 0;padding:16px 19px;background:#edf4ff;border-left:4px solid #265ede}
-.caution{background:#fff1ef;border-color:#c33946}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:10pt}
-td,th{text-align:left;padding:10px 9px;border-bottom:1px solid #dde5ef}
-th{background:#112b50;color:white}
-tr:nth-child(odd){background:#f4f7fc}
-.flex,.strip{display:flex;gap:15px;align-items:flex-start}
-.flex>*{flex:1;min-width:0}
-.flex figure{margin:12px 0}
-.strip{gap:6px;margin:20px 0}
-.strip div{flex:1;font-size:9.5pt;text-align:center;background:#e8f0fc;color:#183b71;padding:15px 3px;border-radius:4px}
-.strip b{display:block;margin-bottom:6px;font-size:11pt}
-.strip div:nth-child(even){background:#183665;color:white}
-.stat{color:#1657cf;font-weight:bold;font-size:24pt;display:block;letter-spacing:-.035em}
-.cover{background:#0c2140;color:#dae7fa;padding-top:23mm}
-.cover header,.cover:after{color:#afd2ff}
-.cover h1{font-size:56pt;color:white;margin-top:15mm}
-.cover h1 span{color:#76baff}
-.cover h2{font-size:23pt;color:white;margin:0 0 12px}
-.cover img{height:72mm;object-fit:cover;border-radius:7px}
-.cover .flex{margin:11mm 0}
-.cover article{line-height:1.75}
-.cover strong{font-size:12pt;color:white}
-a{color:#1851b6}
-.refs{font-size:10pt;line-height:1.45}
-code{font-size:9.6pt;color:#174887}
-section:nth-of-type(3) figure>img,section:nth-of-type(9) figure>img{width:84%;margin:auto}
-section:nth-of-type(3) .flex img{width:100%}
-section:nth-of-type(9) figure{margin:12px 0}
-section:nth-of-type(9) figcaption{margin:5px 0}
-section:nth-of-type(9) td,section:nth-of-type(9) th{padding:7px}
-section:nth-of-type(8) figure{margin:10px 0}
-section:nth-of-type(8) .screen{width:97%}
-section:nth-of-type(10) figure{margin:4px 0}
-section:nth-of-type(10) figcaption{margin:4px 0}
+@page {size:A4; margin:0}
+* {box-sizing:border-box}
+body {
+  counter-reset:sheet; margin:0; color:var(--body); font-size:10.6pt; line-height:1.51;
+  print-color-adjust:exact; -webkit-print-color-adjust:exact;
+}
+section {
+  width:210mm; height:296.8mm; margin:auto; padding:14mm 18mm 19mm; position:relative;
+  counter-increment:sheet; background:var(--surface); break-after:page;
+}
+section:last-of-type {break-after:auto}
+section::after {
+  content:"ENSET Mohammedia    /    Master SDIA"; position:absolute; bottom:9mm; left:18mm; right:18mm;
+  border-top:1px solid var(--line); padding-top:3.5mm; color:var(--meta); font-size:9pt;
+}
+section::before {
+  content:counter(sheet,decimal-leading-zero); position:absolute; bottom:9mm; right:18mm;
+  font-size:9pt; font-weight:600; color:var(--ink);
+}
+header {
+  display:flex; justify-content:space-between; align-items:center; font-size:9pt;
+  color:var(--meta); border-bottom:1px solid var(--line); padding-bottom:11px;
+}
+header::before {content:"TileVision AI"; font-weight:600; color:var(--ink); letter-spacing:-.02em; font-size:11pt}
+h1,h2,h3 {margin:0; text-wrap:balance}
+h1 {font-size:25pt; margin:26px 0 17px}
+h2 {font-size:16pt; margin:22px 0 10px}
+h3 {font-size:12pt; margin:16px 0 6px}
+b,strong {color:var(--ink)}
+p {margin:11px 0; text-wrap:pretty}
+.lead {font-size:12.2pt; color:var(--ink); line-height:1.46; margin:12px 0 17px}
+figure {margin:20px 0}
+figcaption,small {font-size:9pt; line-height:1.45; color:var(--meta); display:block; margin:8px 0}
+img {width:100%; display:block}
+.screen {border:1px solid var(--line); border-radius:8px}
+aside {margin:20px 0; padding:3px 0 3px 16px; border-left:2px solid var(--accent); color:var(--body)}
+aside b {display:inline-block; margin-bottom:3px}
+table {width:100%; border-collapse:collapse; margin:17px 0; font-size:10pt}
+td,th {text-align:left; padding:10px; border-bottom:1px solid var(--line)}
+td:first-child {font-weight:600; color:var(--ink); min-width:148px}
+th {background:var(--paper); color:var(--body); font-size:9pt}
+.numeric :is(td,th):not(:first-child) {text-align:right}
+.api td:first-child {font-family:var(--mono); font-weight:400; font-size:9pt; white-space:nowrap}
+.flex,.strip {display:flex; gap:18px; align-items:flex-start}
+.flex>* {flex:1; min-width:0}
+.flex figure {margin:12px 0}
+.strip {gap:0; margin:17px 0; padding:13px 0; background:var(--paper); border:1px solid var(--line); border-radius:10px}
+.strip div {flex:1; font-size:8.7pt; position:relative; text-align:center}
+.strip b {display:block; margin-bottom:5px; font-size:9.7pt}
+.strip div+div::before {content:"→"; position:absolute; left:-6px; top:10px; color:var(--meta)}
+.strip.return div+div::before {content:"←"}
+.stat {font-size:22pt; display:block; letter-spacing:-.02em; color:var(--ink); font-weight:600}
+.summary {font-size:9.5pt; padding:15px 0; border-block:1px solid var(--line)}
+.summary article+article {border-left:1px solid var(--line); padding-left:16px}
+a {color:var(--hover); text-decoration:none}
+code {font-size:9pt}
+.refs {font-size:9.5pt; line-height:1.45}
+.cover {padding-top:20mm}
+.cover header::before {content:"ENSET Mohammedia"; font-size:12pt}
+.cover header {padding-bottom:17px; border-bottom:2px solid var(--accent)}
+.cover .program {margin:19mm 0 15px; color:var(--body); font-size:11pt}
+.cover h1 {font-size:56pt; margin:0; line-height:1.08; letter-spacing:-.04em}
+.cover h2 {font-size:22pt; margin:18px 0 15px; max-width:580px}
+.cover .lead {color:var(--body); max-width:560px}
+.cover .visual {margin:14mm 0 13mm}
+.visual figure {margin:0}
+.visual img {height:69mm; object-fit:cover; object-position:center; border-radius:10px}
+.visual figcaption {margin-bottom:0}
+.byline {border-top:1px solid var(--line); padding-top:18px; line-height:1.8}
+.byline span {display:block; color:var(--meta); font-size:9pt; font-weight:600; text-transform:uppercase; letter-spacing:.08em; margin-bottom:7px}
+.histogram {margin:25px 0}
+.histogram div {display:grid; grid-template-columns:110px 1fr 50px; align-items:center; gap:14px; font-size:9.4pt; margin:7px 0}
+.histogram b {text-align:right}
+.histogram span {height:7px; background:var(--grid); border-radius:5px}
+.histogram i {display:block; background:var(--accent); height:100%; width:calc(100% * var(--n) / 952); border-radius:5px}
+.tiles img,.errors img {height:134px; object-fit:contain; background:var(--paper); border-radius:8px}
+.errors figure {margin:3px 0}
+.errors figcaption {margin:5px 0}
+.errors h2 {margin-top:16px}
+.ui figure {margin:6px 0}
+.ui figcaption {margin:5px 0}
+.ui p:not(.lead) {margin:9px 0}
+.ui .result {width:74%; margin:auto}
+.metrics table {margin:12px 0}
+.metrics td,.metrics th {padding:8px}
+.metrics figure {margin:13px 0}
+.matrices {gap:24px}
+.matrices table {font-size:9pt; margin:0}
+.matrices :is(th,td) {min-width:0; padding:7px 5px; font-size:8.6pt}
+.matrices caption {text-align:left; color:var(--ink); font-weight:600; font-size:10pt; padding:6px 0}
+.matrices .diag {color:var(--hover); font-weight:600; background:var(--soft)}
+.curves img {width:92%; margin:auto}
+@media screen {section {margin:20px auto; box-shadow:var(--shadow)}}
 </style>
+</head>
+<body>
 <section class="cover">
 <header>Master SDIA · Systèmes distribués et intelligence artificielle</header>
-<p>Projet intégrateur Deep Learning &amp; Machine Learning</p>
-<h1>TileVision <span>AI</span></h1>
+<p class="program">Projet intégrateur Deep Learning &amp; Machine Learning</p>
+<h1>TileVision AI</h1>
 <h2>Classification intelligente des anomalies industrielles</h2>
-<p>Inspection visuelle de tuiles magnétiques par apprentissage profond et intelligence artificielle explicable</p>
-<div class="flex"><img src="../samples/exemple_1.jpg" alt="Tuile du jeu de test"><img src="../results/example_cam.png" alt="Carte Grad-CAM"></div>
-<div class="flex">
-<article><header>Réalisé par</header><strong>Imane Mekkaoui<br>Yazid Essoktani<br>Ahmed Douyry</strong></article>
-<article><header>Encadrement pédagogique</header><strong>Pr. Asmae Ouhmida</strong><br>Projet 3 · Décembre 2026</article>
+<p class="lead">Inspection visuelle de tuiles magnétiques par apprentissage profond et intelligence artificielle explicable</p>
+<div class="flex visual">
+  <figure><img src="../samples/exemple_1.jpg" alt="Tuile du jeu de test"><figcaption>01 &nbsp; / &nbsp; Détail de la surface</figcaption></figure>
+  <figure><img src="../results/example_cam.png" alt="Carte Grad-CAM"><figcaption>02 &nbsp; / &nbsp; Même zone avec Grad-CAM</figcaption></figure>
+</div>
+<div class="flex byline">
+  <article><span>Réalisé par</span><strong>Imane Mekkaoui<br>Yazid Essoktani<br>Ahmed Douyry</strong></article>
+  <article><span>Encadrement pédagogique</span><strong>Pr. Asmae Ouhmida</strong><br>Projet 3 · Décembre 2026</article>
 </div>
 </section>
 <section>
@@ -89,7 +139,14 @@ section:nth-of-type(10) figcaption{margin:4px 0}
 <header>03 / Données et étiquettes</header>
 <h1>3. Description du dataset</h1>
 <p class="lead">Le corpus Magnetic Tile Surface Defects [1] contient 1 344 images de surface réparties dans six dossiers. Les 1 344 masques PNG associés sont écartés de la classification.</p>
-<figure><img src="../results/dataset_distribution.png"><figcaption>Figure 1. Effectifs observés avant et après regroupement des catégories sources.</figcaption></figure>
+<figure class="histogram">
+<div>Free<span><i style="--n:952"></i></span><b>952</b></div>
+<div>Blowhole<span><i style="--n:115"></i></span><b>115</b></div>
+<div>Uneven<span><i style="--n:103"></i></span><b>103</b></div>
+<div>Break<span><i style="--n:85"></i></span><b>85</b></div>
+<div>Crack<span><i style="--n:57"></i></span><b>57</b></div>
+<div>Fray<span><i style="--n:32"></i></span><b>32</b></div>
+<figcaption>Figure 1. Effectifs des six catégories sources. Le tableau détaille leur regroupement par gravité.</figcaption></figure>
 <table>
 <tr><th>Classe proposée</th><th>Catégories sources</th><th>Images</th><th>Part</th></tr>
 <tr><td>État normal</td><td>Free (952)</td><td>952</td><td>70,83 %</td></tr>
@@ -97,10 +154,10 @@ section:nth-of-type(10) figcaption{margin:4px 0}
 <tr><td>Défaut critique</td><td>Crack (57), Break (85)</td><td>142</td><td>10,57 %</td></tr>
 </table>
 <aside>Les dossiers décrivent des types visuels de défauts. L’équipe a regroupé les fissures et les cassures dans la catégorie critique. Aucune mesure de résistance mécanique ni annotation industrielle de gravité ne valide cette correspondance.</aside>
-<div class="flex">
-<figure><img style="height:130px;object-fit:contain;background:#f0f4fa" src="../samples/exemple_2.jpg"><figcaption>État normal · Free</figcaption></figure>
-<figure><img style="height:130px;object-fit:contain;background:#f0f4fa" src="../samples/exemple_3.jpg"><figcaption>Défaut superficiel · Uneven</figcaption></figure>
-<figure><img style="height:130px;object-fit:contain;background:#f0f4fa" src="../samples/exemple_1.jpg"><figcaption>Défaut critique · Break</figcaption></figure>
+<div class="flex tiles">
+<figure><img src="../samples/exemple_2.jpg"><figcaption>État normal · Free</figcaption></figure>
+<figure><img src="../samples/exemple_3.jpg"><figcaption>Défaut superficiel · Uneven</figcaption></figure>
+<figure><img src="../samples/exemple_1.jpg"><figcaption>Défaut critique · Break</figcaption></figure>
 </div>
 <small>Figure 2. Trois images de test disponibles dans le dossier samples. Le modèle ne reçoit ni le nom du fichier ni la catégorie d’origine.</small>
 </section>
@@ -108,7 +165,7 @@ section:nth-of-type(10) figcaption{margin:4px 0}
 <header>04 / Protocole expérimental</header>
 <h1>4. Prétraitement</h1>
 <p class="lead">Deux tirages stratifiés sur les six dossiers bruts conservent des exemples de chaque type de défaut dans les trois partitions. La graine aléatoire est fixée à 42.</p>
-<table>
+<table class="numeric">
 <tr><th>Partition</th><th>Normales</th><th>Superficielles</th><th>Critiques</th><th>Total</th></tr>
 <tr><td>Entraînement</td><td>666</td><td>174</td><td>100</td><td>940</td></tr>
 <tr><td>Validation</td><td>143</td><td>38</td><td>21</td><td>202</td></tr>
@@ -146,7 +203,7 @@ section:nth-of-type(10) figcaption{margin:4px 0}
 <h1>6. Architecture générale de l’application</h1>
 <p class="lead">Le navigateur gère le parcours de l’opérateur. FastAPI centralise l’accès aux modèles et aux inspections. Le navigateur ne lit aucun fichier de poids ou de base de données.</p>
 <div class="strip"><div><b>Opérateur</b>Image</div><div><b>React</b>TypeScript</div><div><b>HTTP</b>Multipart / JSON</div><div><b>FastAPI</b>Validation</div><div><b>PyTorch</b>ResNet-18</div></div>
-<div class="strip"><div><b>Résultats</b>Recharts</div><div><b>Réponse</b>Identifiant</div><div><b>SQLite</b>Enregistrement</div><div><b>Explication</b>Grad-CAM</div><div><b>Scores</b>Softmax</div></div>
+<div class="strip return"><div><b>Résultats</b>Recharts</div><div><b>Réponse</b>Identifiant</div><div><b>SQLite</b>Enregistrement</div><div><b>Explication</b>Grad-CAM</div><div><b>Scores</b>Softmax</div></div>
 <small>Figure 4. Lire la première ligne de gauche à droite, puis la seconde en sens inverse. L’API enregistre les résultats avant de répondre au navigateur.</small>
 <h2>Traitement d’une inspection</h2>
 <p>Le serveur reconstruit le réseau depuis le checkpoint au démarrage, vérifie les classes et la normalisation, puis active le mode évaluation. Une première passe calcule les scores. Une seconde passe rétropropage le logit de la classe prédite pour produire Grad-CAM [3]. Un verrou empêche deux requêtes de partager les activations transitoires.</p>
@@ -160,7 +217,7 @@ section:nth-of-type(10) figcaption{margin:4px 0}
 <header>07 / Contrat HTTP</header>
 <h1>7. Développement de l’API</h1>
 <p class="lead">FastAPI reçoit une image dans le champ multipart <code>file</code>. Pydantic décrit les réponses JSON et les entrées de correction. Les opérations peuvent être consultées dans Swagger à l’adresse <code>/docs</code>.</p>
-<table>
+<table class="api">
 <tr><th>Méthode et chemin</th><th>Fonction</th></tr>
 <tr><td>GET /health</td><td>État du processus, disponibilité du modèle et appareil.</td></tr>
 <tr><td>GET /model-info</td><td>Classes, transformations, performances et limites.</td></tr>
@@ -177,39 +234,52 @@ section:nth-of-type(10) figcaption{margin:4px 0}
 <article><h3>Erreurs de service</h3><p>Le code 404 indique une inspection inconnue. Un modèle indisponible entraîne un état dégradé et une erreur 500 à la prédiction. Le journal conserve les détails côté serveur.</p></article></div>
 <aside>Une image rejetée ne modifie ni les statistiques ni l’historique. Le téléchargement CSV neutralise les valeurs textuelles qui pourraient être interprétées comme des formules dans un tableur.</aside>
 </section>
-<section>
+<section class="ui">
 <header>08 / Parcours opérateur</header>
 <h1>8. Conception de l’interface</h1>
 <p class="lead">Six pages React couvrent l’accueil, l’inspection, les résultats, le tableau de bord, l’historique et les informations scientifiques.</p>
 <div class="flex"><figure><img class="screen" src="screenshots/01-home.png"><figcaption>Accueil et exemples des trois classes.</figcaption></figure><figure><img class="screen" src="screenshots/02-inspection.png"><figcaption>Dépôt, aperçu et lancement de l’inspection.</figcaption></figure></div>
 <p>Le navigateur vérifie la taille et le type avant envoi. Une fois l’analyse enregistrée, l’identifiant ouvre un résultat consultable depuis l’historique. Les vues étroites réorganisent les panneaux sur une colonne.</p>
-<figure><img class="screen" src="screenshots/03-results.png" style="width:81%;margin:auto"><figcaption>Figure 5. Captures Chromium de la version React. L’exemple 1 du jeu de test est classé critique avec un score de 98,3 %. Les durées varient selon la machine.</figcaption></figure>
+<figure><img class="screen result" src="screenshots/03-results.png"><figcaption>Figure 5. Captures Chromium de la version React. L’exemple 1 du jeu de test est classé critique avec un score de 98,3 %. Les durées varient selon la machine.</figcaption></figure>
 <p>Le curseur révèle la carte Grad-CAM sur l’image de départ. La distribution des trois scores complète la classe retenue. Sous 85 %, un avertissement invite à une seconde lecture. Cette règle d’interface est heuristique. Elle n’a pas fait l’objet d’une calibration.</p>
 </section>
-<section>
+<section class="metrics">
 <header>09 / Évaluation quantitative</header>
 <h1>9. Tests et résultats</h1>
 <p>Le script d’évaluation recharge les deux checkpoints sur CPU et reconstruit les partitions avec la graine 42. Les matrices et les indicateurs recalculés correspondent aux valeurs enregistrées dans les checkpoints et dans le fichier de métriques.</p>
-<table>
+<table class="numeric">
 <tr><th>Modèle</th><th>Exactitude</th><th>Macro-F1</th><th>Rappel critique</th><th>CPU¹</th></tr>
 <tr><td>BaselineCNN</td><td>70,79 %</td><td>0,2763</td><td>0,00 %</td><td>3,98 ms</td></tr>
 <tr><td>ResNet-18</td><td>97,52 %</td><td>0,9573</td><td>90,48 %</td><td>10,93 ms</td></tr>
 </table>
 <small>¹ Moyennes d’inférence unitaire du benchmark d’origine, hors transfert, stockage et Grad-CAM.</small>
-<figure><img src="../results/confusion_matrix.png"><figcaption>Figure 6. Lignes réelles et colonnes prédites. BaselineCNN classe les 202 images comme normales. ResNet-18 reconnaît 143 pièces normales, 35 défauts superficiels et 19 critiques.</figcaption></figure>
-<figure><img src="../results/training_curves.png"><figcaption>Figure 7. Courbes conservées lors de l’entraînement initial. La validation guide le choix du checkpoint. Les pertes des deux modèles utilisent des pondérations différentes.</figcaption></figure>
+<figure><div class="flex matrices">
+<table class="numeric"><caption>BaselineCNN</caption>
+<tr><th>Réel / Prédit</th><th>Normal</th><th>Superficiel</th><th>Critique</th></tr>
+<tr><td>Normal</td><td class="diag">143</td><td>0</td><td>0</td></tr>
+<tr><td>Superficiel</td><td>38</td><td class="diag">0</td><td>0</td></tr>
+<tr><td>Critique</td><td>21</td><td>0</td><td class="diag">0</td></tr>
+</table>
+<table class="numeric"><caption>ResNet-18</caption>
+<tr><th>Réel / Prédit</th><th>Normal</th><th>Superficiel</th><th>Critique</th></tr>
+<tr><td>Normal</td><td class="diag">143</td><td>0</td><td>0</td></tr>
+<tr><td>Superficiel</td><td>2</td><td class="diag">35</td><td>1</td></tr>
+<tr><td>Critique</td><td>2</td><td>0</td><td class="diag">19</td></tr>
+</table>
+</div><figcaption>Figure 6. Lignes réelles et colonnes prédites. BaselineCNN classe les 202 images comme normales. ResNet-18 reconnaît 143 pièces normales, 35 défauts superficiels et 19 critiques.</figcaption></figure>
+<figure class="curves"><img src="../results/training_curves.png"><figcaption>Figure 7. Courbes conservées lors de l’entraînement initial. La validation guide le choix du checkpoint. Les pertes des deux modèles utilisent des pondérations différentes.</figcaption></figure>
 <p>Le macro-F1 donne le même poids à chaque classe. Son écart de 0,6810 traduit l’amélioration sur les deux groupes minoritaires. L’exactitude augmente de 26,73 points. La précision critique atteint 19/20, soit 95 %.</p>
 </section>
-<section>
+<section class="errors">
 <header>09 / Analyse des erreurs</header>
 <h1>Deux cassures classées normales</h1>
 <p class="lead">Les deux faux négatifs critiques appartiennent à MT_Break. Les trois autres erreurs concernent des défauts superficiels, dont deux sont prédits normaux et un critique.</p>
 <div class="flex">
-<figure><img src="../results/errors/exp1_num_98080.jpg" style="height:137px;object-fit:contain;background:#edf2fa"><figcaption>Cas A · Original</figcaption></figure>
-<figure><img src="../results/errors/exp1_num_98080.png" style="height:137px;object-fit:contain;background:#edf2fa"><figcaption>Grad-CAM · Normal</figcaption></figure>
+<figure><img src="../results/errors/exp1_num_98080.jpg"><figcaption>Cas A · Original</figcaption></figure>
+<figure><img src="../results/errors/exp1_num_98080.png"><figcaption>Grad-CAM · Normal</figcaption></figure>
 </div><div class="flex">
-<figure><img src="../results/errors/exp3_num_116981.jpg" style="height:137px;object-fit:contain;background:#edf2fa"><figcaption>Cas B · Original</figcaption></figure>
-<figure><img src="../results/errors/exp3_num_116981.png" style="height:137px;object-fit:contain;background:#edf2fa"><figcaption>Grad-CAM · Normal</figcaption></figure>
+<figure><img src="../results/errors/exp3_num_116981.jpg"><figcaption>Cas B · Original</figcaption></figure>
+<figure><img src="../results/errors/exp3_num_116981.png"><figcaption>Grad-CAM · Normal</figcaption></figure>
 </div>
 <small>Figure 8. Les cartes expliquent la classe prédite à tort. A correspond à exp1_num_98080.jpg, B à exp3_num_116981.jpg. Scores « normal » respectifs de 79,54 % et 76,96 %.</small>
 <h2>Interpréter la carte avec prudence</h2>
@@ -222,7 +292,7 @@ section:nth-of-type(10) figcaption{margin:4px 0}
 <section>
 <header>10 / Discussion et bibliographie</header>
 <h1>10. Limites et perspectives</h1>
-<div class="flex">
+<div class="flex summary">
 <article><b class="stat">19 / 21</b>Défauts critiques reconnus</article>
 <article><b class="stat">2 / 21</b>Cassures manquées</article>
 <article><b class="stat">1 / 20</b>Alertes critiques injustifiées</article>
@@ -241,4 +311,5 @@ section:nth-of-type(10) figcaption{margin:4px 0}
 <p>[2] K. He, X. Zhang, S. Ren et J. Sun. <i>Deep Residual Learning for Image Recognition.</i> CVPR, 2016. <a href="https://arxiv.org/abs/1512.03385">arXiv 1512.03385</a>.</p>
 <p>[3] R. R. Selvaraju et al. <i>Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization.</i> ICCV, 2017. <a href="https://arxiv.org/abs/1610.02391">arXiv 1610.02391</a>.</p>
 </div>
-</section></html>
+</section>
+</body></html>
