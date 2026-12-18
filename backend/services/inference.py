@@ -9,7 +9,7 @@ import torch
 
 from backend.model_utils import compute_gradcam_overlay_base64, load_checkpoint_model
 from backend.preprocessing import (IMAGENET_MEAN, IMAGENET_STD, INPUT_SIZE,
-                                   preprocess_image_bytes, validate_upload_metadata)
+                                   decode_and_validate_image, preprocess_pil_image, validate_upload_metadata)
 
 ADVICE = {
     "etat_normal": "Aucune anomalie visible selon le modèle. Maintenez le contrôle visuel.",
@@ -32,9 +32,12 @@ class Predictor:
     def predict(self, data, filename, mime, explain, store):
         start = time.perf_counter()
         validate_upload_metadata(filename, mime)
-        tensor, image = preprocess_image_bytes(data)
+        image = decode_and_validate_image(data, filename, mime)
+        tensor = preprocess_pil_image(image)
         names = self.meta["class_names"]
         arch = self.meta["architecture"]
+        width, height = image.size
+        image.thumbnail((1600, 1600))
         with self.lock:
             tensor = tensor.to(self.device)
             t0 = time.perf_counter()
@@ -53,9 +56,8 @@ class Predictor:
         if best["probability"] < 0.85:
             message += " Confiance limitée, une seconde lecture est recommandée."
         # Persist a portable, metadata-free preview, including for TIFF uploads.
-        image_info = dict(filename=Path(filename).name[:240], width=image.width,
-                          height=image.height, original_size_bytes=len(data))
-        image.thumbnail((1600, 1600))
+        image_info = dict(filename=Path(filename).name[:240], width=width,
+                          height=height, original_size_bytes=len(data))
         preview = io.BytesIO()
         image.save(preview, format="PNG")
         result = dict(predicted_class=label, predicted_label=best["display_name"],

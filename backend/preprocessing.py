@@ -106,7 +106,7 @@ def validate_upload_metadata(filename: str | None, content_type: str | None) -> 
         )
 
 
-def decode_and_validate_image(image_bytes: bytes) -> Image.Image:
+def decode_and_validate_image(image_bytes: bytes, filename: str | None = None, content_type: str | None = None) -> Image.Image:
     """
     Valide le contenu binaire d'une image et la convertit en RGB (3 canaux).
     """
@@ -122,6 +122,16 @@ def decode_and_validate_image(image_bytes: bytes) -> Image.Image:
         with Image.open(io.BytesIO(image_bytes)) as img:
             if img.format not in {"JPEG", "PNG", "BMP", "WEBP", "TIFF"}:
                 raise UnsupportedImageTypeError("Format réel non pris en charge.")
+            if filename:
+                ext = Path(filename).suffix.lower().strip(".")
+                canonical = {"jpg": "jpeg", "tif": "tiff"}
+                mime = (content_type or "").lower().split(";")[0].strip()
+                kind = mime.removeprefix("image/")
+                actual = img.format.lower()
+                if (canonical.get(ext, ext) != actual or
+                        (mime not in {"", "application/octet-stream"} and
+                         canonical.get(kind, kind) != actual)):
+                    raise UnsupportedImageTypeError("Extension ou type incompatible avec le contenu.")
             if img.width * img.height > 12_000_000 or max(img.size) > 8192:
                 raise ImageTooLargeError("Image trop grande (12 Mpx et 8192 px par côté maximum).")
             if getattr(img, "is_animated", False):

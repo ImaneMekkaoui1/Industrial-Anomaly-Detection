@@ -69,5 +69,7 @@ def test_content_and_type(tmp_path, monkeypatch):
         for name in ("input.jpg", "input.txt"):
             assert c.post("/predict", files={"file": (name, data.getvalue(), "image/jpeg")}).status_code == 415
         assert c.get("/stats").json()["total"] == 0
+        image = (ROOT / "samples/exemple_1.jpg").read_bytes()
+        assert c.post("/predict", files={"file": ("fake.png", image, "image/png")}).status_code == 415
         assert c.get("/assets/unknown").status_code == 404
         assert "access-control-allow-origin" not in c.get("/health", headers={"Origin": "https://other.invalid"}).headers
