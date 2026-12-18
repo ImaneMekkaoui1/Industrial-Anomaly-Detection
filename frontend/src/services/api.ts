@@ -21,7 +21,7 @@ export async function request(path:string,init:RequestInit={}){
   }
   if (!response.ok) {
     const data=await response.json().catch(()=>null)
-    throw new Error(data?.detail || 'Service indisponible (HTTP '+response.status+').')
+    throw new Error(data?.detail ? 'HTTP '+response.status+' · '+data.detail : 'Service indisponible (HTTP '+response.status+').')
   }
   return response
 }

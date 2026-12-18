@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {ArrowUpRight,Timer} from 'lucide-react'
+import {ArrowUpRight} from 'lucide-react'
 import {ResponsiveContainer,BarChart,Bar,PieChart,Pie,Cell,XAxis,YAxis,Tooltip,CartesianGrid} from 'recharts'
 import {classes,colors,labels,type Statistics,type Row,type Model} from '../types'
 import {asset,percent,stamp} from '../services/api'
@@ -10,7 +10,7 @@ export function Dashboard(){
   if(!s)return pending
   const distribution=classes.map(k=>({name:labels[k],value:s.counts[k],color:colors[k]}))
   return <>
-    <Heading tag="Activité de l’atelier" title="Tableau de bord"><Start title="Nouvelle inspection"/></Heading>
+    <Heading tag="Suivi des inspections" title="Tableau de bord"><Start title="Nouvelle inspection"/></Heading>
     {!s.total?<div className="card empty">Aucune inspection enregistrée. Les statistiques apparaîtront après la première analyse.</div>:<>
       <div className="grid kpis">
         <div className="card"><span>Inspections réalisées</span><strong>{s.total}</strong></div>
@@ -20,26 +20,26 @@ export function Dashboard(){
         <section className="card">
           <h2>Distribution des classes</h2>
           <ResponsiveContainer width="100%" height={214}>
-            <PieChart><Pie data={distribution} dataKey="value" innerRadius={60} outerRadius={93} paddingAngle={2} isAnimationActive={false}>
+            <PieChart><Pie data={distribution} dataKey="value" innerRadius={74} outerRadius={92} paddingAngle={2} isAnimationActive={false}>
               {distribution.map(c=><Cell key={c.name} fill={c.color}/>)}
-            </Pie><Tooltip/></PieChart>
+            </Pie><Tooltip cursor={{fill:"var(--paper)"}} contentStyle={{border:"1px solid var(--line)",borderRadius:10}}/></PieChart>
           </ResponsiveContainer>
-          {classes.map(k=><div className="paired" key={k}><span>{labels[k]}</span><b>{percent(s.counts[k]/s.total)}</b></div>)}
+          {classes.map(k=><div className="paired" key={k}><span className={'key '+k}>{labels[k]}</span><b>{percent(s.counts[k]/s.total)}</b></div>)}
         </section>
         <section className="card">
           <h2>Inspections par jour actif</h2>
           <ResponsiveContainer width="100%" height={259}>
             <BarChart data={s.timeline}>
-              <CartesianGrid vertical={false} stroke="#edf1f6"/>
-              <XAxis dataKey="day" fontSize={12} tickFormatter={d=>d.split('-').reverse().join('/')} axisLine={false} tickLine={false}/>
-              <YAxis allowDecimals={false} width={30} axisLine={false} tickLine={false}/>
-              <Bar dataKey="count" name="Inspections" maxBarSize={46} fill="#3464da" radius={[6,6,0,0]} isAnimationActive={false}/><Tooltip/>
+              <CartesianGrid vertical={false} stroke="var(--grid)"/>
+              <XAxis dataKey="day" tick={{fill:"var(--meta)"}} fontSize={12} tickFormatter={d=>d.split('-').reverse().join('/')} axisLine={false} tickLine={false}/>
+              <YAxis tick={{fill:"var(--meta)",fontSize:12}} allowDecimals={false} width={30} axisLine={false} tickLine={false}/>
+              <Bar dataKey="count" name="Inspections" maxBarSize={46} fill="var(--accent)" radius={[6,6,0,0]} isAnimationActive={false}/><Tooltip cursor={{fill:"var(--paper)"}} contentStyle={{border:"1px solid var(--line)",borderRadius:10}}/>
             </BarChart>
           </ResponsiveContainer>
-          <div className="paired"><span><Timer size={16}/> Temps de traitement moyen</span><b>{s.average_ms?.toFixed(1)} ms</b></div>
+          <div className="paired"><span>Temps de traitement moyen</span><b>{s.average_ms?.toFixed(1).replace('.',',')} ms</b></div>
         </section>
       </div>
-      <p>Les compteurs portent sur les prédictions enregistrées, y compris les inspections répétées d’une même pièce.</p>
+      <p className="caption">Les compteurs portent sur les prédictions enregistrées, y compris les inspections répétées d’une même pièce.</p>
     </>}
   </>
 }
@@ -56,7 +56,7 @@ export function Log(){
   }
   return <>
     <Heading title="Historique des inspections" tag="Traçabilité"><Export query={search}/></Heading>
-    <section className="card">
+    <section className="card log">
       <div className="filters">
         <label>Rechercher<input type="search" maxLength={150} placeholder="Nom de fichier" {...field('q')}/></label>
         <label>Classe<select {...field('label')}><option value="">Toutes les classes</option>
@@ -70,7 +70,7 @@ export function Log(){
           <tbody>{data.items.map(r=><tr key={r.id}>
             <td><a href={'#resultats/'+r.id}>{r.filename}</a></td><td>{stamp(r.created_at)}</td>
             <td><Badge value={r.predicted_class}/></td><td>{percent(r.confidence)}</td>
-            <td>{r.total_processing_time_ms.toFixed(1)} ms</td>
+            <td>{r.total_processing_time_ms.toFixed(1).replace('.',',')} ms</td>
             <td>{r.feedback_status?(r.feedback_status==='correct'?'Validée':'Corrigée'):'—'}</td>
             <td><a aria-label={'Détail '+r.id} href={'#resultats/'+r.id}><ArrowUpRight size={18}/></a></td>
           </tr>)}</tbody>
@@ -84,36 +84,69 @@ export function Log(){
   </>
 }
 
+function Confusion({name, matrix}:{name:string, matrix:number[][]}) {
+  const keys = ['Normal', 'Superficiel', 'Critique']
+  return <div>
+    <h3>{name}</h3>
+    <div className="table">
+      <table className="matrix" aria-label={'Matrice de confusion de '+name}>
+        <thead><tr><th>Réel / Prédit</th>{keys.map(k=><th key={k}>{k}</th>)}</tr></thead>
+        <tbody>{matrix.map((row,i)=><tr key={keys[i]}>
+          <th scope="row">{keys[i]}</th>
+          {row.map((count,j)=><td key={keys[j]} className={i===j?'hit':count?'miss':''}>{count}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+}
+
 export function ModelPage(){
   const {data:m,pending}=useData<Model>('/model-info')
   if(!m)return pending
   const d=m.dataset_summary
   const cm=m.models.resnet18_improved.test_metrics.confusion_matrix
+  const display=(name:string)=>name==='baseline_cnn'?'BaselineCNN':'ResNet-18'
   return <>
-    <Heading title="Modèles et évaluation" tag={m.framework+' · '+m.architecture}/>
-    <p className="notice">{m.ai_notice}</p>
+    <Heading title="Modèles et évaluation" tag={'Fiche technique · '+m.framework}/>
     <div className="grid columns model">
-      <section className="card"><h2>Magnetic Tile Surface Defects</h2>
-        <p>{d.total_images_used} images · {d.split_sizes.train} en entraînement, {d.split_sizes.val} en validation et {d.split_sizes.test} en test.</p>
-        {m.classes.map(c=><div className="paired" key={c.name}><Badge value={c.name}/><span>{c.source_folders.join(', ')} · {d.target_class_counts[c.name]}</span></div>)}
-        <p>{m.mapping_note}</p>
+      <section className="card">
+        <h2>Magnetic Tile Surface Defects</h2>
+        <p>{d.total_images_used.toLocaleString('fr-FR')} images · {d.split_sizes.train} en entraînement, {d.split_sizes.val} en validation et {d.split_sizes.test} en test.</p>
+        {m.classes.map(c=><div className="paired" key={c.name}>
+          <Badge value={c.name}/><span>{c.source_folders.map(f=>f.replace('MT_','')).join(', ')} · {d.target_class_counts[c.name]}</span>
+        </div>)}
+        <small>{m.mapping_note}</small>
       </section>
-      <section className="card"><h2>Comparaison sur le test</h2>
+      <section className="card">
+        <h2>Performance sur le jeu de test</h2>
         <div className="table"><table>
-          <thead><tr><th>Architecture</th><th>Accuracy</th><th>Macro-F1</th><th>Rappel critique</th></tr></thead>
+          <thead><tr><th>Modèle</th><th>Exactitude</th><th>Macro-F1</th><th>Rappel critique</th></tr></thead>
           <tbody>{Object.entries(m.models).map(([key,{test_metrics:t}])=>
-            <tr key={key}><td>{key==='baseline_cnn'?'BaselineCNN':'ResNet-18'}</td><td>{percent(t.accuracy)}</td>
-              <td>{t.macro_f1.toFixed(4)}</td><td>{percent(t.critical_recall)}</td></tr>)}</tbody>
+            <tr key={key}><td>{display(key)}</td><td>{percent(t.accuracy)}</td>
+              <td>{t.macro_f1.toFixed(4).replace('.',',')}</td><td>{percent(t.critical_recall)}</td></tr>)}</tbody>
         </table></div>
-        {Object.values(m.models).map(v=><p key={v.architecture_label}>{v.architecture_label}</p>)}
-        <small>Entrées RGB 224 × 224 · Normalisation ImageNet</small>
+        <small>Modèle actif · {display(m.architecture)}<br/>Entrées RGB 224 × 224 · Normalisation ImageNet</small>
       </section>
     </div>
-    <section className="card block"><h2>Matrices de confusion</h2>
-      <p>BaselineCNN prédit la classe majoritaire pour toutes les images. ResNet-18 classe {cm[2][0]} pièces critiques sur {cm[2].reduce((a,b)=>a+b)} comme normales.</p>
-      <img src={asset('confusion_matrix.png')} alt="Matrices de confusion des deux réseaux"/>
-      <h2>Courbes d’apprentissage</h2><img src={asset('training_curves.png')} alt="Pertes et scores par époque"/>
-      <h2>Limites d’utilisation</h2>{m.limitations.map(line=><p key={line}>{line}</p>)}
+    <section className="card block">
+      <h2>Matrices de confusion</h2>
+      <p>BaselineCNN prédit toujours la classe majoritaire. ResNet-18 classe {cm[2][0]} pièces critiques sur {cm[2].reduce((a,b)=>a+b)} comme normales.</p>
+      <div className="grid columns">{Object.entries(m.models).map(([key,v])=>
+        <Confusion key={key} name={display(key)} matrix={v.test_metrics.confusion_matrix}/>
+      )}</div>
+      <small>Chaque ligne correspond à une classe réelle. Les colonnes indiquent la prédiction. La diagonale compte les réponses correctes.</small>
+    </section>
+    <section className="card block">
+      <h2>Architectures et courbes d’apprentissage</h2>
+      {Object.values(m.models).map(v=><p key={v.architecture_label}>{v.architecture_label}</p>)}
+      <a href={asset('training_curves.png')} target="_blank" rel="noreferrer">
+        <img src={asset('training_curves.png')} alt="Pertes et scores par époque · Ouvrir en grand"/>
+      </a>
+    </section>
+    <section className="card block">
+      <h2>Limites d’utilisation</h2>
+      <p className="notice">{m.ai_notice}</p>
+      {m.limitations.map(line=><p key={line}>{line}</p>)}
     </section>
   </>
 }

@@ -5,7 +5,7 @@ export const labels = {
 }
 export type Label = keyof typeof labels
 export const classes = Object.keys(labels) as Label[]
-export const colors = {etat_normal:'#008865',defaut_superficiel:'#e18114',defaut_critique:'#d53d4f'}
+export const colors = {etat_normal:'var(--normal)',defaut_superficiel:'var(--superficial)',defaut_critique:'var(--critical)'}
 export interface Row {
   id:number
   created_at:string
