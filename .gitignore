@@ -43,3 +43,4 @@ playwright-report/
 *.tsbuildinfo
 *.zip
 Projet intégrateur DL & ML.pdf
+*.tmp.jpg
