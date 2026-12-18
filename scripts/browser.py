@@ -44,6 +44,12 @@ def run(client, page, out):
 
     def capture(name):
         page.evaluate("document.fonts.ready")
+        assert page.evaluate("""() => {
+            const styles = getComputedStyle(document.documentElement);
+            const inter = [...document.fonts].filter(f => f.family === 'Inter');
+            return styles.colorScheme === 'light' && styles.fontVariantNumeric === 'tabular-nums'
+                && inter.length >= 2 && inter.every(f => f.status === 'loaded')
+        }"""), name
         page.wait_for_function("Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)")
         page.wait_for_timeout(200)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
@@ -65,7 +71,7 @@ def run(client, page, out):
         }""")
     page.route("**/*", serve)
     page.goto("http://tilevision.test/")
-    expect(page.get_by_text("IA en ligne")).to_be_visible()
+    expect(page.get_by_text("En ligne", exact=True)).to_be_visible()
     capture("01-home")
     nav("Tableau de bord")
     expect(page.get_by_text("Aucune inspection enregistrée", exact=False)).to_be_visible()
@@ -99,11 +105,18 @@ def run(client, page, out):
     expect(page.locator(".verdict .badge")).to_have_text("État normal")
     nav("Modèle")
     expect(page.get_by_text("Matrices de confusion")).to_be_visible()
+    expect(page.locator("table.matrix")).to_have_count(2)
+    expected = client.get("/model-info").json()["models"]
+    for key, label in [("baseline_cnn", "BaselineCNN"), ("resnet18_improved", "ResNet-18")]:
+        matrix = expected[key]["test_metrics"]["confusion_matrix"]
+        cells = page.get_by_role("table", name="Matrice de confusion de " + label).locator("td")
+        expect(cells).to_have_text([str(n) for row in matrix for n in row])
     capture("06-model")
     nav("Inspection")
     page.locator("input[type=file]").set_input_files(dict(name="illisible.jpg", mimeType="image/jpeg", buffer=b"corrupt"))
     page.get_by_text("Lancer l’inspection").click()
     expect(page.get_by_role("alert")).to_contain_text("corrompu")
+    expect(page.get_by_role("alert")).to_contain_text("HTTP 400")
     capture("07-error")
     offline = True
     page.get_by_text("Réessayer").click()
