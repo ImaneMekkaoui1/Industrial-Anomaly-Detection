@@ -1,0 +1,61 @@
+{
+  "dataset_name": "Magnetic Tile Surface Defects (alex000kim/magnetic-tile-surface-defects)",
+  "seed": 42,
+  "num_classes": 3,
+  "class_names": [
+    "etat_normal",
+    "defaut_superficiel",
+    "defaut_critique"
+  ],
+  "id2label": {
+    "0": "etat_normal",
+    "1": "defaut_superficiel",
+    "2": "defaut_critique"
+  },
+  "label2id": {
+    "etat_normal": 0,
+    "defaut_superficiel": 1,
+    "defaut_critique": 2
+  },
+  "display_names": {
+    "etat_normal": "État normal",
+    "defaut_superficiel": "Défaut superficiel",
+    "defaut_critique": "Défaut critique"
+  },
+  "descriptions": {
+    "etat_normal": "Surface conforme sans anomalie détectée (catégorie d'origine : MT_Free).",
+    "defaut_superficiel": "Anomalie de surface légère à modérée : soufflure/trou (Blowhole), effilochage de bord (Fray) ou irrégularité de texture (Uneven).",
+    "defaut_critique": "Anomalie structurelle critique : fissure (Crack) ou cassure (Break) nécessitant une mise en quarantaine et un contrôle humain immédiat."
+  },
+  "severity_levels": {
+    "etat_normal": "Faible (Conforme)",
+    "defaut_superficiel": "Modéré (Surveillance / Retouche)",
+    "defaut_critique": "Élevé (Rejet / Arrêt qualité)"
+  },
+  "folder_to_target": {
+    "MT_Free": "etat_normal",
+    "MT_Blowhole": "defaut_superficiel",
+    "MT_Fray": "defaut_superficiel",
+    "MT_Uneven": "defaut_superficiel",
+    "MT_Crack": "defaut_critique",
+    "MT_Break": "defaut_critique"
+  },
+  "raw_dataset_stats": {
+    "total_jpg_images": 1344,
+    "excluded_png_masks": 1344,
+    "raw_folder_counts": {
+      "MT_Free": 952,
+      "MT_Blowhole": 115,
+      "MT_Fray": 32,
+      "MT_Uneven": 103,
+      "MT_Crack": 57,
+      "MT_Break": 85
+    },
+    "target_class_counts": {
+      "etat_normal": 952,
+      "defaut_superficiel": 250,
+      "defaut_critique": 142
+    },
+    "notes": "Chaque dossier MT_*/Imgs contient des paires .jpg (image surface en niveaux de gris) et .png (masque binaire de segmentation). Les masques .png sont strictement exclus de l'entraînement de classification pure pour éviter toute fuite de données."
+  }
+}

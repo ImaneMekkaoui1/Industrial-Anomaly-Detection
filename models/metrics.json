@@ -1,0 +1,234 @@
+{
+  "project": "Projet 3 : Classification d'anomalies industrielles",
+  "team": "Imane Mekkaoui, Yazid Essoktani, Ahmed Douyry",
+  "seed": 42,
+  "framework": "PyTorch",
+  "pytorch_version": "2.16.0",
+  "training_device": "mps",
+  "best_model_file": "models/best_model.pth",
+  "baseline_model_file": "models/baseline_model.pth",
+  "active_architecture": "resnet18_improved",
+  "active_architecture_label": "ResNet-18 pré-entraîné ImageNet (Transfer Learning + Fine-Tuning + régularisation Dropout/Weight Decay)",
+  "preprocessing": {
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "spatial_resolution": "224x224",
+    "color_mode": "RGB (conversion systématique L/RGBA -> RGB à 3 canaux)",
+    "resize_strategy": "Resize bilinéaire direct (224x224) sans recadrage pour préserver les défauts en bordure",
+    "normalization": {
+      "method": "Standardisation ImageNet par canal après mise à l'échelle [0, 1]",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "max_upload_size_mb": 10,
+    "accepted_formats": [
+      ".bmp",
+      ".jpeg",
+      ".jpg",
+      ".png",
+      ".tif",
+      ".tiff",
+      ".webp"
+    ]
+  },
+  "dataset": {
+    "dataset_root": "~/.cache/kagglehub/datasets/alex000kim/magnetic-tile-surface-defects/versions/1",
+    "total_images_used": 1344,
+    "excluded_png_masks": 1344,
+    "duplicate_images_removed": 0,
+    "raw_folder_counts": {
+      "MT_Blowhole": 115,
+      "MT_Break": 85,
+      "MT_Crack": 57,
+      "MT_Fray": 32,
+      "MT_Free": 952,
+      "MT_Uneven": 103
+    },
+    "target_class_counts": {
+      "etat_normal": 952,
+      "defaut_superficiel": 250,
+      "defaut_critique": 142
+    },
+    "split_sizes": {
+      "train": 940,
+      "val": 202,
+      "test": 202
+    },
+    "split_class_counts": {
+      "train": {
+        "etat_normal": 666,
+        "defaut_superficiel": 174,
+        "defaut_critique": 100
+      },
+      "val": {
+        "etat_normal": 143,
+        "defaut_superficiel": 38,
+        "defaut_critique": 21
+      },
+      "test": {
+        "etat_normal": 143,
+        "defaut_superficiel": 38,
+        "defaut_critique": 21
+      }
+    },
+    "class_weights_train": {
+      "etat_normal": 0.4705,
+      "defaut_superficiel": 1.8008,
+      "defaut_critique": 3.1333
+    }
+  },
+  "models": {
+    "baseline_cnn": {
+      "architecture_label": "BaselineCNN (3 blocs Conv2d-BatchNorm-ReLU-MaxPool + MLP)",
+      "training_meta": {
+        "best_epoch": 1,
+        "best_val_macro_f1": 0.2763,
+        "epochs_trained": 16
+      },
+      "inference_time_ms_cpu": 3.98,
+      "test_metrics": {
+        "loss": 0.7871,
+        "accuracy": 0.7079,
+        "macro_f1": 0.2763,
+        "weighted_f1": 0.5869,
+        "macro_precision": 0.236,
+        "macro_recall": 0.3333,
+        "critical_recall": 0.0,
+        "critical_precision": 0.0,
+        "critical_f1": 0.0,
+        "confusion_matrix": [
+          [
+            143,
+            0,
+            0
+          ],
+          [
+            38,
+            0,
+            0
+          ],
+          [
+            21,
+            0,
+            0
+          ]
+        ],
+        "per_class_report": {
+          "etat_normal": {
+            "precision": 0.7079,
+            "recall": 1.0,
+            "f1_score": 0.829,
+            "support": 143
+          },
+          "defaut_superficiel": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 38
+          },
+          "defaut_critique": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 21
+          }
+        }
+      }
+    },
+    "resnet18_improved": {
+      "architecture_label": "ResNet-18 pré-entraîné ImageNet + tête Dropout(0.4/0.3) + Loss pondérée",
+      "training_meta": {
+        "best_epoch": 21,
+        "best_val_macro_f1": 0.9621,
+        "epochs_trained": 24
+      },
+      "inference_time_ms_cpu": 10.93,
+      "test_metrics": {
+        "loss": 0.156,
+        "accuracy": 0.9752,
+        "macro_f1": 0.9573,
+        "weighted_f1": 0.9749,
+        "macro_precision": 0.9743,
+        "macro_recall": 0.9419,
+        "critical_recall": 0.9048,
+        "critical_precision": 0.95,
+        "critical_f1": 0.9268,
+        "confusion_matrix": [
+          [
+            143,
+            0,
+            0
+          ],
+          [
+            2,
+            35,
+            1
+          ],
+          [
+            2,
+            0,
+            19
+          ]
+        ],
+        "per_class_report": {
+          "etat_normal": {
+            "precision": 0.9728,
+            "recall": 1.0,
+            "f1_score": 0.9862,
+            "support": 143
+          },
+          "defaut_superficiel": {
+            "precision": 1.0,
+            "recall": 0.9211,
+            "f1_score": 0.9589,
+            "support": 38
+          },
+          "defaut_critique": {
+            "precision": 0.95,
+            "recall": 0.9048,
+            "f1_score": 0.9268,
+            "support": 21
+          }
+        }
+      }
+    }
+  },
+  "exported_test_samples": [
+    {
+      "sample_file": "samples/exemple_1.jpg",
+      "original_filename": "exp4_num_271416.jpg",
+      "raw_category": "MT_Break",
+      "target_class": "defaut_critique"
+    },
+    {
+      "sample_file": "samples/exemple_2.jpg",
+      "original_filename": "exp2_num_309668.jpg",
+      "raw_category": "MT_Free",
+      "target_class": "etat_normal"
+    },
+    {
+      "sample_file": "samples/exemple_3.jpg",
+      "original_filename": "exp5_num_352540.jpg",
+      "raw_category": "MT_Uneven",
+      "target_class": "defaut_superficiel"
+    }
+  ],
+  "limitations": [
+    "Risque de faux négatif critique : même avec un rappel élevé sur 'defaut_critique', une micro-fissure peu contrastée peut être classée en 'defaut_superficiel' ou 'etat_normal'. Toute pièce classée normale avec confiance modérée doit faire l'objet d'un contrôle humain.",
+    "Déséquilibre initial du dataset : 'etat_normal' représente 70,8 % (952/1 344) contre 10,6 % (142/1 344) pour 'defaut_critique', limitant la diversité visuelle des fissures/cassures (57 Crack, 85 Break).",
+    "Spécificité de domaine : images en niveaux de gris de tuiles magnétiques acquises sous éclairage contrôlé ; un changement de matériau, d'angle ou de luminosité dégrade la généralisation.",
+    "Redimensionnement à 224x224 : les défauts très fins (micro-fissures) peuvent perdre en netteté lors du rééchantillonnage depuis des résolutions rectangulaires allongées.",
+    "Outil d'aide à la décision par IA : ce prototype académique ne remplace pas la validation réglementaire d'un inspecteur qualité certifié."
+  ]
+}

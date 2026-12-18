@@ -1,0 +1,45 @@
+# Environnements virtuels Python
+.venv/
+venv/
+env/
+
+# Caches Python & Pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Système macOS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Fichiers temporaires
+*.log
+.tmp_*
+
+.local-*/
+*.bundle
+**/node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+data/
+test-results/
+playwright-report/
+.ruff_cache/
+*.tmp
+*.tsbuildinfo
+*.zip
+Projet intégrateur DL & ML.pdf
