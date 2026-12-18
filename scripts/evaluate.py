@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 from pathlib import Path
+from PIL import Image
 
 import pandas as pd
 import torch
@@ -53,6 +54,13 @@ def main():
                 raise ValueError(f"{arch} differs from recorded metrics: {scores}")
         audit[arch] = dict(scores, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
         print(arch, scores)
+    sample = PROJECT_ROOT / "samples/exemple_1.jpg"
+    with Image.open(sample) as original:
+        tensor = get_eval_transform()(original.convert("RGB")).unsqueeze(0)
+        with torch.no_grad():
+            predicted = int(model(tensor).argmax())
+        cam = compute_gradcam_overlay_base64(model, arch, tensor, original, predicted)
+        (OUT / "example_cam.png").write_bytes(base64.b64decode(cam))
     target.write_text(content)
     errors = OUT / "errors"
     errors.mkdir(exist_ok=True)
@@ -67,7 +75,6 @@ def main():
             prob = model(tensor).softmax(1)[0]
         if int(prob.argmax()) != pred:
             raise ValueError("Unexpected difference between batched and single inference")
-        from PIL import Image
         with Image.open(image) as original:
             cam = compute_gradcam_overlay_base64(model, arch, tensor, original, pred)
         shutil.copyfile(image, errors / image.name)

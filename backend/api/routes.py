@@ -118,7 +118,7 @@ def export(request: Request, query=Depends(filters), id: int | None = None):
 
 @router.get("/assets/{name}", response_class=FileResponse)
 def asset(request: Request, name: str):
-    allowed = {"confusion_matrix.png": "results", "training_curves.png": "results",
+    allowed = {"example_cam.png": "results", "confusion_matrix.png": "results", "training_curves.png": "results",
                **{f"exemple_{i}.jpg": "samples" for i in (1, 2, 3)}}
     if name not in allowed:
         raise HTTPException(404, "Illustration inconnue.")
