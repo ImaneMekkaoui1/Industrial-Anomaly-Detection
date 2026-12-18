@@ -23,14 +23,14 @@
     "defaut_critique": "Défaut critique"
   },
   "descriptions": {
-    "etat_normal": "Surface conforme sans anomalie détectée (catégorie d'origine : MT_Free).",
+    "etat_normal": "Aucun défaut visible selon la catégorie MT_Free.",
     "defaut_superficiel": "Anomalie de surface légère à modérée : soufflure/trou (Blowhole), effilochage de bord (Fray) ou irrégularité de texture (Uneven).",
     "defaut_critique": "Anomalie structurelle critique : fissure (Crack) ou cassure (Break) nécessitant une mise en quarantaine et un contrôle humain immédiat."
   },
   "severity_levels": {
-    "etat_normal": "Faible (Conforme)",
-    "defaut_superficiel": "Modéré (Surveillance / Retouche)",
-    "defaut_critique": "Élevé (Rejet / Arrêt qualité)"
+    "etat_normal": "Faible",
+    "defaut_superficiel": "Modérée",
+    "defaut_critique": "Élevée"
   },
   "folder_to_target": {
     "MT_Free": "etat_normal",
@@ -57,5 +57,6 @@
       "defaut_critique": 142
     },
     "notes": "Chaque dossier MT_*/Imgs contient des paires .jpg (image surface en niveaux de gris) et .png (masque binaire de segmentation). Les masques .png sont strictement exclus de l'entraînement de classification pure pour éviter toute fuite de données."
-  }
+  },
+  "mapping_note": "La gravité est une hypothèse pédagogique de regroupement. Le jeu d’origine ne comporte pas d’annotation de gravité industrielle."
 }

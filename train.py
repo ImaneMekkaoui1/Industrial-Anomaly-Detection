@@ -71,7 +71,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 MODELS_DIR = PROJECT_ROOT / "models"
 RESULTS_DIR = PROJECT_ROOT / "results"
 SAMPLES_DIR = PROJECT_ROOT / "samples"
-ASSETS_DIR = PROJECT_ROOT / "interface" / "assets"
+ASSETS_DIR = RESULTS_DIR
 
 DATASET_SLUG = "alex000kim/magnetic-tile-surface-defects"
 LOCAL_CACHE_GLOB = Path.home() / ".cache" / "kagglehub" / "datasets" / "alex000kim" / "magnetic-tile-surface-defects"
@@ -115,8 +115,11 @@ def resolve_dataset_dir(custom_dir: str | None = None) -> Path:
         print(f"[DATA] Utilisation du dataset local : {local_data}")
         return local_data
 
+    cached = LOCAL_CACHE_GLOB / "versions" / "1"
+    if cached.is_dir():
+        return cached
     try:
-        downloaded = Path(kagglehub.dataset_download(DATASET_SLUG))
+        downloaded = Path(kagglehub.dataset_download(DATASET_SLUG + "/versions/1"))
         print(f"[DATA] Dataset prêt via kagglehub : {downloaded}")
         return downloaded
     except Exception as exc:

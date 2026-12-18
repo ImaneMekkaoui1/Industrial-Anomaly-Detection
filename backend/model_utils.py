@@ -135,7 +135,7 @@ def load_checkpoint_model(
     if not ckpt_path.exists():
         raise FileNotFoundError(f"Checkpoint introuvable : {ckpt_path}")
 
-    checkpoint = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    checkpoint = torch.load(ckpt_path, map_location="cpu", weights_only=True)
     arch_name = checkpoint.get("architecture", "resnet18_improved")
     num_classes = int(checkpoint.get("num_classes", 3))
     dropout = float(checkpoint.get("dropout", 0.4))

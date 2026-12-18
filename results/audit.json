@@ -1,0 +1,128 @@
+{
+  "torch": "2.15.0",
+  "seed": 42,
+  "test_size": 202,
+  "baseline_cnn": {
+    "accuracy": 0.7079,
+    "macro_f1": 0.2763,
+    "critical_recall": 0.0,
+    "confusion_matrix": [
+      [
+        143,
+        0,
+        0
+      ],
+      [
+        38,
+        0,
+        0
+      ],
+      [
+        21,
+        0,
+        0
+      ]
+    ],
+    "per_class_report": {
+      "etat_normal": {
+        "precision": 0.7079,
+        "recall": 1.0,
+        "f1_score": 0.829,
+        "support": 143
+      },
+      "defaut_superficiel": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 38
+      },
+      "defaut_critique": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 21
+      }
+    },
+    "sha256": "7b26758f309e8abef26fb1dc07bd5848af874f2bfaff4149e10f757095600b79"
+  },
+  "resnet18_improved": {
+    "accuracy": 0.9752,
+    "macro_f1": 0.9573,
+    "critical_recall": 0.9048,
+    "confusion_matrix": [
+      [
+        143,
+        0,
+        0
+      ],
+      [
+        2,
+        35,
+        1
+      ],
+      [
+        2,
+        0,
+        19
+      ]
+    ],
+    "per_class_report": {
+      "etat_normal": {
+        "precision": 0.9728,
+        "recall": 1.0,
+        "f1_score": 0.9862,
+        "support": 143
+      },
+      "defaut_superficiel": {
+        "precision": 1.0,
+        "recall": 0.9211,
+        "f1_score": 0.9589,
+        "support": 38
+      },
+      "defaut_critique": {
+        "precision": 0.95,
+        "recall": 0.9048,
+        "f1_score": 0.9268,
+        "support": 21
+      }
+    },
+    "sha256": "e4dc4dea19b39c670d26f258d246106e835b49200888641fa2752ed22d60190f"
+  },
+  "errors": [
+    {
+      "filename": "exp3_num_346347.jpg",
+      "category": "MT_Blowhole",
+      "actual": "defaut_superficiel",
+      "predicted": "etat_normal",
+      "confidence": 0.47298
+    },
+    {
+      "filename": "exp1_num_98080.jpg",
+      "category": "MT_Break",
+      "actual": "defaut_critique",
+      "predicted": "etat_normal",
+      "confidence": 0.79538
+    },
+    {
+      "filename": "exp6_num_9594.jpg",
+      "category": "MT_Blowhole",
+      "actual": "defaut_superficiel",
+      "predicted": "defaut_critique",
+      "confidence": 0.75746
+    },
+    {
+      "filename": "exp0_num_797.jpg",
+      "category": "MT_Fray",
+      "actual": "defaut_superficiel",
+      "predicted": "etat_normal",
+      "confidence": 0.81597
+    },
+    {
+      "filename": "exp3_num_116981.jpg",
+      "category": "MT_Break",
+      "actual": "defaut_critique",
+      "predicted": "etat_normal",
+      "confidence": 0.76964
+    }
+  ]
+}
