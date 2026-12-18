@@ -1,0 +1,9 @@
+*
+!backend/
+!models/
+!samples/
+!results/
+results/*
+!results/*.png
+**/__pycache__/
+**/.env*

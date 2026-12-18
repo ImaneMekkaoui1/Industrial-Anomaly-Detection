@@ -1,0 +1,37 @@
+name: TileVision checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pytest -q
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run lint
+      - run: npm --prefix frontend run typecheck
+      - run: npm --prefix frontend test
+      - run: npm --prefix frontend run build
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m scripts.browser
+      - run: docker compose config --quiet
+      - name: Check live HTTP via Vite proxy
+        run: |
+          uvicorn backend.app:app --port 8000 &
+          npm --prefix frontend run dev -- --host 127.0.0.1 &
+          curl --retry 12 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:5173/api/health
+          curl -fsS -F file=@samples/exemple_1.jpg 'http://127.0.0.1:5173/api/predict?include_gradcam=false' | python -c 'import sys,json; assert json.load(sys.stdin)["predicted_class"] == "defaut_critique"'
