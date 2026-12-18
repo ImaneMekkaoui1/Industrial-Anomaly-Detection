@@ -4,7 +4,7 @@
 
 TileVision AI helps an operator review a photograph, compare three candidate labels, and inspect which regions influenced the classifier. It stores the model output separately from the operator's assessment. The web interface is in French.
 
-[Scientific report](rapport.pdf) · [Presentation](presentation.pptx) · [Demonstration guide](docs/script_video_demo.md) · [Test-set audit](results/audit.json)
+[Scientific report source](docs/rapport.html) · [Presentation source](scripts/slides.py) · [Demonstration guide](docs/script_video_demo.md) · [Test-set audit](results/audit.json)
 
 ![TileVision AI home page with an interactive comparison of a tile and its Grad-CAM overlay](docs/screenshots/01-home.png)
 
@@ -64,10 +64,10 @@ flowchart LR
 
 Use Python 3.12, Node.js 24 with npm, and Git. CPU inference works without a GPU. The checkpoints and samples are included. Serving the application requires neither Kaggle credentials nor an ImageNet download.
 
-Once the feature branch is available on the remote, clone it with the following commands. If you already have the project directory, start from that directory.
+Clone the repository or open an existing checkout. Run the commands below from the project root.
 
 ```bash
-git clone --branch feat/tilevision-react https://github.com/ImaneMekkaoui1/Industrial-Anomaly-Detection.git
+git clone https://github.com/ImaneMekkaoui1/Industrial-Anomaly-Detection.git
 cd Industrial-Anomaly-Detection
 ```
 
@@ -236,7 +236,16 @@ The browser checks the built React application, the real PyTorch models, tempora
 
 ## Documentation and demonstration
 
-Edit [the HTML source](docs/rapport.html) and run `python -m scripts.report` to regenerate the 11-page French PDF with Chromium. The [presentation source](scripts/slides.py) generates ten slides with editable text and comparison bars via `python -m scripts.slides`. The [French 2:35 recording guide](docs/script_video_demo.md) includes the narration and a real HTTP 400 example. A screen recording is still pending.
+The React interface, [French report](docs/rapport.html) and [slide generator](scripts/slides.py) share the [light theme](frontend/src/styles/theme.css). The web interface and PDF use local [Inter fonts](frontend/src/styles/fonts). Install the supplied fonts on the computer used to present the slides to avoid font substitution in PowerPoint.
+
+After installing the Python dependencies and Playwright Chromium, run both generators from the repository root. They use the committed screenshots, metrics and Grad-CAM images. No training run is required.
+
+```bash
+python -m scripts.report
+python -m scripts.slides
+```
+
+The outputs are `rapport.pdf` (11 pages) and `presentation.pptx` (10 slides with editable labels, bars and confusion matrices). Git ignores both generated files. The [French 2:35 recording guide](docs/script_video_demo.md) includes the narration and a real HTTP 400 example. A screen recording is still pending.
 
 ## Limitations and future work
 
